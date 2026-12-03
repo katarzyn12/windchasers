@@ -2,7 +2,7 @@
 
 Навчальний проєкт: односторінковий сайт яхт-клубу та вітрильної школи в бухті Бакота.
 
-**Демо:** [(https://github.com/katarzyn12/windchasers.git)](https://katarzyn12.github.io/windchasers/)
+**Демо:** [(https://github.com/katarzyn12/windchasers.git)](https://katarzyn12.github.io/windchasers/) 
 
 ## Що всередині
 
