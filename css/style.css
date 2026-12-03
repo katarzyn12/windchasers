@@ -1,0 +1,1817 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prata&display=swap');
+
+/* ═══════════════════════════════════════════════════════════
+   GLOBAL RESETS & TOKENS (СИСТЕМА У ЗМІННИХ)
+   ═══════════════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Colors */
+  --bg-sand: #e1dfd6;
+  --bg-sand-light: #edebe4;
+  --bg-dark: #071520;
+  --bg-surface: #ffffff;
+
+  /* Brand & Interactive Accents (гармонійні до палітри Windchasers) */
+  --accent: #071520;
+  --accent-hover: #163047;
+  --accent-soft: rgba(7, 21, 32, 0.12);
+  --btn-dark-hover: #2d2d2d;
+
+  /* Text */
+  --text-dark: #161616;
+  --text-light: #ffffff;
+  --text-muted: #6b6b6b;
+
+  /* Surfaces & Borders */
+  --card-bg: rgba(255, 255, 255, 0.65);
+  --border-light: rgba(255, 255, 255, 0.25);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+
+  /* Shadows */
+  --shadow-sm: 0 4px 20px rgba(7, 21, 32, 0.04);
+  --shadow-md: 0 12px 32px rgba(7, 21, 32, 0.12);
+
+  /* Fonts */
+  --font-logo: 'Cormorant Unicase', serif;
+  --font-nav: 'Plus Jakarta Sans', sans-serif;
+  --font-heading: 'Prata', serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  /* Spacing Scale (крок 4 / 8) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 60px;
+  --space-3xl: 80px;
+  --space-4xl: 120px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background-color: var(--bg-sand);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Видимий фокус для навігації з клавіатури */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── Fluid Container ───────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(var(--space-md), 4vw, 32px);
+  padding-right: clamp(var(--space-md), 4vw, 32px);
+}
+
+/* ── Typography System ─────────────────────────────────── */
+h1, h2, h3, h4, h5, p {
+  margin-top: 0;
+}
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin-bottom: clamp(var(--space-md), 2.5vw, var(--space-lg));
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4.5vw, 45px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+  margin-bottom: clamp(18px, 3vw, 28px);
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(19px, 2.5vw, 23px);
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: var(--space-sm);
+}
+
+h4 {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+p {
+  font-size: clamp(14px, 1.8vw, 15px);
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin-bottom: var(--space-md);
+}
+
+.section-label {
+  font-family: var(--font-nav);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BUTTON COMPONENT (БАЗОВИЙ КЛАС + МОДИФІКАТОРИ + 4 СТАНИ)
+   ═══════════════════════════════════════════════════════════ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 48px;
+  padding: 14px 32px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-nav);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, color 0.2s ease,
+              border-color 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+/* Модифікатори варіантів */
+.btn--primary {
+  background-color: var(--text-dark);
+  color: var(--text-light);
+}
+
+.btn--primary:hover {
+  background-color: var(--btn-dark-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--accent {
+  background-color: var(--accent);
+  color: var(--text-light);
+}
+
+.btn--accent:hover {
+  background-color: var(--accent-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  border-color: var(--text-dark);
+  color: var(--text-dark);
+}
+
+.btn--ghost:hover {
+  background-color: var(--text-dark);
+  color: var(--text-light);
+}
+
+/* Спільні інтерактивні стани */
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HEADER & NAVIGATION (АНІМАЦІЯ 1: TRANSITION ПІДКРЕСЛЕННЯ)
+   ═══════════════════════════════════════════════════════════ */
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(var(--space-md), 2.5vw, var(--space-lg)) clamp(var(--space-md), 4vw, 48px);
+}
+
+.logo {
+  font-family: var(--font-logo);
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 500;
+  color: var(--text-light);
+  text-decoration: none;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav__menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, var(--space-xl));
+}
+
+.nav__link {
+  position: relative;
+  font-family: var(--font-nav);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-light);
+  white-space: nowrap;
+  opacity: 0.9;
+  padding-bottom: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--text-light);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s ease;
+}
+
+.nav__link:hover {
+  opacity: 1;
+}
+
+.nav__link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Elements hidden on desktop */
+.header__hamburger,
+.drawer__header,
+.drawer__cta,
+.drawer__overlay {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO (АНІМАЦІЯ 3: @KEYFRAMES ПОЯВА ПЕРШОГО ЕКРАНА)
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  background-color: var(--bg-dark);
+  background-image: linear-gradient(180deg, rgba(7, 21, 32, 0.45) 0%, rgba(7, 21, 32, 0.72) 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: clamp(120px, 16vh, 180px) clamp(var(--space-md), 4vw, 32px) clamp(48px, 8vh, var(--space-3xl));
+  overflow: hidden;
+}
+
+.hero__container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 4.3vw, 64px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-light);
+  margin: 0 0 clamp(var(--space-md), 2.5vw, var(--space-lg));
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-align: center;
+  max-width: 100%;
+  animation: fade-up 0.5s ease-out both;
+}
+
+.hero__subtitle {
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 1.9vw, 24px);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text-light);
+  max-width: 860px;
+  margin: 0 auto;
+  opacity: 0.92;
+  text-align: center;
+  animation: fade-up 0.5s ease-out 0.12s both;
+}
+
+@media (min-width: 993px) {
+  .hero__title {
+    white-space: nowrap;
+  }
+
+  .hero__subtitle {
+    max-width: 880px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PARTNERS (СУЦІЛЬНА СМУГА НА ВСЮ ШИРИНУ БЕЗ РАМОК)
+   ═══════════════════════════════════════════════════════════ */
+
+.partners {
+  width: 100%;
+  background-color: var(--bg-sand-light);
+  padding: 10px 0 20px;
+}
+
+.partners__container {
+  max-width: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.partners .section-label {
+  margin: 0;
+}
+
+.partners__logos {
+  width: 100%;
+  padding: 0;
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.partners__img {
+  width: 100%;
+  max-width: 1440px;
+  height: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   YACHT CHARTER (АНІМАЦІЯ 2: TRANSFORM SCALE ФОТО ВСЕРЕДИНІ)
+   ═══════════════════════════════════════════════════════════ */
+
+.charter {
+  padding: clamp(36px, 6vw, 64px) 0 clamp(48px, 8vw, var(--space-3xl));
+  background-color: var(--bg-sand);
+}
+
+.charter__header {
+  text-align: center;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.charter__tag {
+  display: block;
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.charter__title {
+  margin: 0;
+}
+
+.charter__cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(var(--space-md), 2.5vw, 28px);
+  width: 100%;
+  align-items: stretch;
+}
+
+.yacht-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  width: 100%;
+  transition: transform 0.2s ease;
+}
+
+.yacht-card:hover {
+  transform: translateY(-4px);
+}
+
+.yacht-card__media-wrap {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 241 / 398;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.25s ease;
+}
+
+.yacht-card:hover .yacht-card__media-wrap {
+  box-shadow: var(--shadow-md);
+}
+
+.yacht-card__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.yacht-card:hover .yacht-card__media {
+  transform: scale(1.05);
+}
+
+.yacht-card__name {
+  font-size: clamp(20px, 2.2vw, 23px);
+  margin-bottom: var(--space-sm);
+}
+
+.yacht-card__desc {
+  font-family: var(--font-nav);
+  font-size: clamp(13.5px, 1.5vw, 15px);
+  line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SERVICES
+   ═══════════════════════════════════════════════════════════ */
+
+.services {
+  padding: clamp(48px, 8vw, var(--space-3xl)) 0;
+}
+
+.services__container {
+  max-width: 1280px;
+}
+
+.services__title {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4vw, 36px);
+  text-align: center;
+  margin-bottom: clamp(36px, 6vw, 64px);
+}
+
+.services__cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 3vw, 32px);
+  align-items: start;
+  width: 100%;
+}
+
+.service-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.service-item__circle {
+  width: clamp(96px, 10vw, 123px);
+  height: clamp(96px, 10vw, 123px);
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  display: grid;
+  place-items: center;
+  margin-bottom: clamp(18px, 2.5vw, 28px);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-item:hover .service-item__circle {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.service-item__icon {
+  width: clamp(32px, 3.5vw, 42px);
+  height: clamp(32px, 3.5vw, 42px);
+  object-fit: contain;
+}
+
+.service-item__title {
+  font-family: var(--font-heading);
+  font-size: clamp(19px, 2vw, 22px);
+  line-height: 1.3;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.service-item__text {
+  font-family: var(--font-nav);
+  font-size: clamp(13px, 1.4vw, 14px);
+  line-height: 1.55;
+  color: var(--text-muted);
+  max-width: 250px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SAILING SCHOOL
+   ═══════════════════════════════════════════════════════════ */
+
+.school {
+  padding: clamp(56px, 9vw, 100px) 0 clamp(64px, 10vw, var(--space-4xl));
+  background-color: var(--bg-sand-light);
+}
+
+.school__header {
+  text-align: center;
+  margin-bottom: clamp(32px, 5vw, 48px);
+}
+
+.school__tag {
+  display: block;
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.school__title {
+  font-size: clamp(28px, 4.5vw, 48px);
+  margin: 0;
+}
+
+.school__layout {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(var(--space-lg), 3.5vw, var(--space-xl));
+  width: 100%;
+}
+
+.school__info {
+  flex: 1 1 0%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+
+.school__media {
+  flex: 0 0 clamp(280px, 30vw, 397px);
+  display: flex;
+}
+
+.school__img {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.school-card {
+  background-color: var(--card-bg);
+  padding: clamp(20px, 3vw, 28px) clamp(18px, 3vw, 32px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.school-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent);
+}
+
+.school-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  gap: 12px;
+}
+
+.school-card__label {
+  font-family: var(--font-nav);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.school-card__badge {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  background-color: var(--bg-surface);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.school-card__heading {
+  font-family: var(--font-nav);
+  font-size: clamp(17px, 2vw, 19px);
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 0 0 var(--space-md);
+  line-height: 1.35;
+}
+
+.school-card__columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(var(--space-md), 2.5vw, var(--space-lg));
+}
+
+.school-card__columns--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.school-card__col {
+  min-width: 0;
+}
+
+.school-card__title {
+  font-family: var(--font-nav);
+  font-size: clamp(16px, 1.8vw, 18px);
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 0 0 var(--space-sm);
+  line-height: 1.3;
+}
+
+.school-card__text {
+  font-family: var(--font-nav);
+  font-size: clamp(13.5px, 1.5vw, 14.5px);
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.school__cta {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-sm);
+}
+
+.school__btn {
+  width: 100%;
+  max-width: 476px;
+  height: clamp(52px, 6vw, 64px);
+  font-size: 15px;
+  margin: var(--space-md) auto 0;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PRICING PACKAGES (БЛОК ІЗ ТРЬОХ ЦІНОВИХ ПАКЕТІВ)
+   ═══════════════════════════════════════════════════════════ */
+
+.pricing {
+  padding: clamp(56px, 8vw, var(--space-3xl)) 0;
+  background-color: var(--bg-sand);
+}
+
+.pricing__header {
+  text-align: center;
+  margin-bottom: clamp(32px, 5vw, 56px);
+}
+
+.pricing__tag {
+  display: block;
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.pricing__title {
+  margin: 0;
+}
+
+.pricing__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.plan {
+  position: relative;
+  flex: 1 1 300px;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(var(--space-lg), 3vw, 32px);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+              transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plan:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.plan__name {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  color: var(--text-dark);
+  margin: 0 0 var(--space-sm);
+}
+
+.plan__price {
+  font-family: var(--font-nav);
+  font-size: clamp(36px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-dark);
+  margin: 0 0 var(--space-lg);
+}
+
+.plan__price span {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.plan__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 var(--space-xl);
+}
+
+.plan__list li {
+  position: relative;
+  padding-left: 24px;
+  font-family: var(--font-nav);
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.plan__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.plan__btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* Виділений центральний пакет */
+.plan--featured {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--accent);
+  box-shadow: var(--shadow-md);
+}
+
+.plan--featured:hover {
+  background-color: #f7f5f0;
+  transform: translateY(-6px) scale(1.02);
+}
+
+.plan__badge {
+  position: absolute;
+  top: -14px;
+  left: var(--space-lg);
+  padding: 5px 14px;
+  background-color: var(--accent);
+  color: var(--text-light);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .plan {
+    flex: 1 1 100%;
+  }
+
+  .plan--featured {
+    order: -1;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CONTACTS AND LOCATION + ВИДОВЖЕНЕ ФОТО ЗЛІВА
+   ═══════════════════════════════════════════════════════════ */
+
+.contacts {
+  padding: clamp(48px, 7vw, 68px) 0 clamp(32px, 5vw, var(--space-xl));
+  background-color: var(--bg-sand-light);
+  text-align: center;
+}
+
+.contacts__title {
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 4vw, 40px);
+  margin-bottom: clamp(20px, 3.5vw, 36px);
+}
+
+.contacts__layout {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 32px;
+  align-items: stretch;
+  width: 100%;
+}
+
+.contacts__map {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.contacts__map-img {
+  width: 100%;
+  height: 100%;
+  min-height: 580px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PRIVACY (персональні дані)
+   ═══════════════════════════════════════════════════════════ */
+.privacy {
+  padding: 0 0 clamp(var(--space-lg), 4vw, var(--space-xl));
+  background-color: var(--bg-sand-light);
+}
+
+.privacy__note {
+  max-width: 640px;
+  margin: 0 auto;
+  font-family: var(--font-nav);
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.privacy__note strong {
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════════════ */
+
+.footer {
+  background-color: var(--bg-sand-light);
+  padding: clamp(var(--space-xl), 5vw, var(--space-2xl)) 0 clamp(var(--space-lg), 3vw, 36px);
+  width: 100%;
+}
+
+.footer__container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(var(--space-md), 4vw, 32px);
+}
+
+.footer__content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  gap: 32px;
+}
+
+.footer__logo {
+  font-family: var(--font-logo);
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 500;
+  color: var(--text-dark);
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.footer__columns {
+  display: flex;
+  gap: clamp(var(--space-xl), 6vw, 90px);
+  align-items: flex-start;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer__heading {
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 20px 0;
+}
+
+.footer__contacts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.footer__contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.footer__icon {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  object-fit: contain;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.footer__contact-text {
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--border-subtle);
+  color: var(--text-muted);
+  transition: background-color 0.2s ease, transform 0.18s ease;
+}
+
+.footer__social-link:hover {
+  background-color: rgba(0, 0, 0, 0.16);
+  transform: translateY(-2px);
+}
+
+.footer__social-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.footer__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__link {
+  font-family: var(--font-nav);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.footer__link:hover {
+  color: var(--text-dark);
+}
+
+.footer__bottom {
+  width: 100%;
+  border-top: 1.5px solid var(--bg-surface);
+  margin-top: clamp(36px, 5vw, 56px);
+  padding-top: clamp(20px, 3vw, 28px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.footer__copyright {
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+.footer__legal {
+  font-family: var(--font-nav);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ТАБЛИЦЯ ТАРИФІВ
+   ═══════════════════════════════════════════════════════════ */
+
+.table-wrap {
+  margin: var(--space-lg) 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.price-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-family: var(--font-nav);
+}
+
+.price-table caption {
+  caption-side: bottom;
+  padding: 14px 20px;
+  font-family: var(--font-nav);
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: left;
+}
+
+.price-table th,
+.price-table td {
+  padding: 14px 20px;
+  text-align: left;
+  font-family: var(--font-nav);
+  font-size: clamp(13.5px, 1.5vw, 14.5px);
+  color: var(--text-muted);
+}
+
+.price-table thead th {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.price-table tbody th {
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.price-table tbody td:last-child {
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+
+.price-table tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ФОРМА БРОНЮВАННЯ
+   ═══════════════════════════════════════════════════════════ */
+
+.booking-form {
+  width: 100%;
+  background: var(--bg-surface);
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+}
+
+.booking-form__heading {
+  font-size: 24px;
+  margin: 0 0 var(--space-sm);
+  color: var(--bg-dark);
+}
+
+.booking-form__subtext {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 var(--space-lg);
+}
+
+.booking-form__group {
+  border: 0;
+  padding: 0;
+  margin: 0 0 20px;
+}
+
+.booking-form__legend {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.booking-form__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bg-dark);
+}
+
+.booking-form__field {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px var(--space-md);
+  margin-bottom: var(--space-md);
+  font: inherit;
+  font-size: 15px;
+  color: var(--bg-dark);
+  background: #faf9f7;
+  border: 1px solid #cfd6dd;
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.booking-form__textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+/* Видимий стан фокуса для клавіатури */
+.booking-form__field:focus {
+  outline: none;
+  background: var(--bg-surface);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Червона рамка тільки після невдалої спроби відправки */
+.booking-form__field:user-invalid {
+  border-color: #d93025;
+}
+
+.booking-form__field:user-invalid:focus {
+  border-color: #d93025;
+  box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.18);
+}
+
+.booking-form__radio-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.booking-form__radio,
+.booking-form__checkbox {
+  accent-color: var(--bg-dark);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.booking-form__radio:focus-visible,
+.booking-form__checkbox:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.booking-form__radio-label,
+.booking-form__checkbox-label {
+  font-size: 14px;
+  color: var(--bg-dark);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.booking-form__link {
+  color: var(--bg-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.booking-form__link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.booking-form__agree-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--space-lg);
+}
+
+.booking-form__submit {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   СЕКЦІЯ З ФОНОВИМ ЗОБРАЖЕННЯМ (.promo)
+   ═══════════════════════════════════════════════════════════ */
+
+.promo {
+  position: relative;
+  background-image: url("../img/windchasers-bakota-bay-bg.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: clamp(64px, 10vw, var(--space-4xl)) 0;
+  color: var(--text-light);
+  text-align: center;
+}
+
+.promo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 21, 32, 0.6);
+}
+
+.promo__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.promo__title {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4.5vw, 45px);
+  color: var(--text-light);
+  margin-bottom: var(--space-md);
+}
+
+.promo__text {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 2vw, 18px);
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 32px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   СЕКЦІЯ З ФОНОВИМ ВІДЕО
+   ═══════════════════════════════════════════════════════════ */
+
+.hero-video {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(64px, 12vw, 140px) 0;
+  color: var(--text-light);
+  text-align: center;
+}
+
+.hero-video__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+.hero-video::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 21, 32, 0.6);
+  z-index: -1;
+}
+
+.hero-video__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-video__title {
+  font-family: var(--font-heading);
+  font-size: clamp(28px, 4.5vw, 45px);
+  color: var(--text-light);
+  margin-bottom: var(--space-md);
+}
+
+.hero-video__text {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 2vw, 18px);
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 32px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Tablet & Small Laptops (<= 1024px) ── */
+@media (max-width: 1024px) {
+  .charter__cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 36px var(--space-lg);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .services__cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl) var(--space-lg);
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .school__layout {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .school__media {
+    order: -1;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto var(--space-sm);
+    flex: none;
+  }
+
+  .school__img {
+    width: 100%;
+    height: clamp(240px, 36vw, 320px);
+    min-height: auto;
+  }
+}
+
+/* ── Navigation Switch to Drawer Menu (<= 992px) ── */
+@media (max-width: 992px) {
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(7, 21, 32, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .header__hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    z-index: 101;
+    touch-action: manipulation;
+  }
+
+  .hamburger-line {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--bg-surface);
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+  }
+
+  .header__hamburger[aria-expanded="true"] .hamburger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .header__hamburger[aria-expanded="true"] .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header__hamburger[aria-expanded="true"] .hamburger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Mobile Drawer Menu */
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 80%;
+    max-width: 360px;
+    height: 100vh;
+    height: 100dvh;
+    background-color: var(--bg-sand-light);
+    z-index: 200;
+    transform: translateX(100%);
+    visibility: hidden;
+    box-shadow: -8px 0 32px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 28px var(--space-lg);
+    overflow-y: auto;
+    transition: transform 0.35s ease, visibility 0s linear 0.35s;
+  }
+
+  .nav.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.35s ease, visibility 0s linear 0s;
+  }
+
+  .drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .drawer__logo {
+    font-family: var(--font-logo);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
+  }
+
+  .drawer__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    background: transparent;
+    border: none;
+    font-size: 32px;
+    line-height: 1;
+    color: var(--text-dark);
+    cursor: pointer;
+    padding: 0;
+    border-radius: 50%;
+    touch-action: manipulation;
+    transition: background-color 0.2s ease;
+  }
+
+  .drawer__close:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+  }
+
+  .nav__menu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin: var(--space-lg) 0;
+    padding: 0;
+    width: 100%;
+  }
+
+  .nav__item {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    width: 100%;
+  }
+
+  .nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    color: var(--text-dark);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 12px var(--space-xs);
+    opacity: 1;
+  }
+
+  .nav__link::after {
+    display: none;
+  }
+
+  .drawer__cta {
+    display: block;
+    margin-top: auto;
+    padding-top: 20px;
+    width: 100%;
+  }
+
+  .drawer__cta-btn {
+    width: 100%;
+    border-radius: var(--radius-md);
+  }
+
+  .drawer__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 21, 32, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 150;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .drawer__overlay.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .footer__container {
+    max-width: 680px;
+  }
+}
+
+/* ── Footer on tablets & phones (<= 820px) ── */
+@media (max-width: 820px) {
+  .footer__content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .footer__logo {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .footer__columns {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  .footer__col--nav {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .footer__col--nav .footer__menu {
+    align-items: flex-end;
+  }
+
+  .footer__contact-text {
+    font-size: 11.5px;
+  }
+
+  .footer__link {
+    font-size: 12px;
+  }
+}
+
+/* ── Form on tablets (<= 768px) ── */
+@media (max-width: 768px) {
+  .contacts__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contacts__map-img {
+    min-height: 280px;
+    max-height: 360px;
+  }
+
+  .booking-form {
+    padding: var(--space-lg) 20px;
+  }
+}
+
+/* ── Mobile Layout (<= 640px) ── */
+@media (max-width: 640px) {
+  .nav {
+    left: 0;
+    width: 100vw;
+    max-width: 100%;
+    padding: 32px var(--space-lg);
+  }
+
+  .charter__cards {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .services__cards {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .school-card__columns,
+  .school-card__columns--three {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .school-card {
+    padding: 20px var(--space-md);
+  }
+
+  .school__btn {
+    max-width: 100%;
+  }
+
+  .footer__contact-item {
+    min-height: 44px;
+  }
+
+  .footer__link {
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   REDUCED MOTION (ПОРІВНЯННЯ ІЗ НАЛАШТУВАННЯМИ СИСТЕМИ)
+   ═══════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .plan, .plan--featured, .school-card, .yacht-card, .yacht-card__media, .service-item__circle, .btn {
+    transition: none;
+  }
+
+  .plan:hover, .plan--featured:hover, .school-card:hover, .yacht-card:hover, .yacht-card:hover .yacht-card__media, .service-item:hover .service-item__circle, .btn:hover {
+    transform: none;
+  }
+
+  .hero-video__media {
+    display: none;
+  }
+
+  .hero-video {
+    background: url("../img/video-poster.jpg") center / cover no-repeat;
+  }
+}

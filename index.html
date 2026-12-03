@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windchasers — Catch The Wind In Bakota Bay</title>
+  <meta name="description" content="Yacht charters, ILCA & Finngulf 36 sailing school, and sunset cruises in Bakota Bay surrounded by Dnister Canyon. Book your session online.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__container">
+      <a class="logo" href="#">WINDCHASERS</a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="header__hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+
+      <!-- Main / Drawer Navigation -->
+      <nav class="nav" id="main-nav" aria-label="Main Navigation">
+        <div class="drawer__header">
+          <span class="drawer__logo">WINDCHASERS</span>
+          <button class="drawer__close" id="drawer-close-btn" aria-label="Close navigation menu">
+            <span class="drawer__close-icon" aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <ul class="nav__menu">
+          <li class="nav__item"><a class="nav__link" href="#home">Home</a></li>
+          <li class="nav__item"><a class="nav__link" href="#charter">Yacht Charter</a></li>
+          <li class="nav__item"><a class="nav__link" href="#services">Services</a></li>
+          <li class="nav__item"><a class="nav__link" href="#school">Sailing School</a></li>
+          <li class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></li>
+          <li class="nav__item"><a class="nav__link" href="#contacts">Contact &amp; Location</a></li>
+        </ul>
+
+        <div class="drawer__cta">
+          <a class="btn btn--primary drawer__cta-btn" href="#contacts">Book Your Session</a>
+        </div>
+      </nav>
+
+      <!-- Backdrop overlay for mobile drawer -->
+      <div class="drawer__overlay" id="drawer-overlay" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ГОЛОВНИЙ ЕКРАН ЗІ СВІТЛІШИМ ФОНОВИМ ЗОБРАЖЕННЯМ -->
+    <section class="hero" id="home" style="background-image: linear-gradient(180deg, rgba(7, 21, 32, 0.15) 0%, rgba(7, 21, 32, 0.35) 100%), url('img/windchasers-bakota-bay-bg.webp'); background-size: cover; background-position: center;">
+      <div class="container hero__container">
+        <h1 class="hero__title">Catch The Wind In Bakota Bay</h1>
+        <p class="hero__subtitle">yacht charters, professional sailing academy, and unforgettable cruises surrounded by the majestic dnister canyon.</p>
+      </div>
+    </section>
+
+    <!-- ПАРТНЕРИ -->
+    <section class="partners">
+      <div class="container partners__container">
+        <p class="section-label">ASSOCIATED WITH</p>
+        <div class="partners__logos">
+          <img class="partners__img" src="img/assotiatedcomp.png" alt="International Sailing Schools Association, Sailing Federation of Ukraine, World Sailing">
+        </div>
+      </div>
+    </section>
+
+    <!-- YACHT CHARTER -->
+    <section class="charter" id="charter">
+      <div class="container">
+        <div class="charter__header">
+          <span class="charter__tag">SAIL WITH US</span>
+          <h2 class="charter__title">Yacht Charter</h2>
+        </div>
+
+        <div class="charter__cards">
+          <article class="yacht-card">
+            <div class="yacht-card__media-wrap">
+              <img class="yacht-card__media" src="img/yacht1.png" alt="Finngulf 36 racing cruiser yacht under full sail">
+            </div>
+            <h3 class="yacht-card__name">Finngulf 36</h3>
+            <p class="yacht-card__desc">Best For High Performance And Racing Drive. A Legendary Nordic Performance Cruiser With Handcrafted Teak Interiors, Built For Fast Sailing And Responsive Handling In Strong Winds.</p>
+          </article>
+
+          <article class="yacht-card">
+            <div class="yacht-card__media-wrap">
+              <img class="yacht-card__media" src="img/yacht2.png" alt="Bavaria cruising yacht sailing at sunset">
+            </div>
+            <h3 class="yacht-card__name">Bavaria</h3>
+            <p class="yacht-card__desc">Best For Large Groups And Classic Comfort. A Spacious, Family-Friendly Cruising Yacht With A Shaded Cockpit And Cozy Cabins, Ideal For Relaxed Celebrations And Scenic Tours.</p>
+          </article>
+
+          <article class="yacht-card">
+            <div class="yacht-card__media-wrap">
+              <img class="yacht-card__media" src="img/yacht3.png" alt="Dragonfly fast trimaran sailing on clear blue water">
+            </div>
+            <h3 class="yacht-card__name">Dragonfly</h3>
+            <p class="yacht-card__desc">The Fastest And Most Stable Vessel On The Water. Delivers Thrilling Multi-Hull Speed With Zero Heel, Featuring Open Mesh Trampolines For Relaxing Directly Above The Waves.</p>
+          </article>
+
+          <article class="yacht-card">
+            <div class="yacht-card__media-wrap">
+              <img class="yacht-card__media" src="img/yacht4.png" alt="Laser ILCA Olympic-class solo sailing dinghy">
+            </div>
+            <h3 class="yacht-card__name">Lazer Ilca</h3>
+            <p class="yacht-card__desc">Best For Solo Sailing And Technique Training. An Iconic Olympic-Class Dinghy Designed For Mastering The Wind, Body Balance, And The Pure Fundamentals Of Sailing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+      <div class="container services__container">
+        <h2 class="services__title">Services</h2>
+
+        <div class="services__cards">
+          <div class="service-item">
+            <div class="service-item__circle">
+              <img class="service-item__icon" src="img/sun.svg" alt="" width="36" height="36">
+            </div>
+            <h3 class="service-item__title">Sunset cruises</h3>
+            <p class="service-item__text">Experience the breathtaking beauty of the horizon as the day comes to a close. Our sunset cruises offer a tranquil and romantic atmosphere, perfect for any occasion.</p>
+          </div>
+
+          <div class="service-item">
+            <div class="service-item__circle">
+              <img class="service-item__icon" src="img/camera.svg" alt="" width="36" height="36">
+            </div>
+            <h3 class="service-item__title">On-water photoshoots</h3>
+            <p class="service-item__text">Capture unforgettable moments against the ocean backdrop. Our curated photoshoots combine expert photography with the perfect sea and sky.</p>
+          </div>
+
+          <div class="service-item">
+            <div class="service-item__circle">
+              <img class="service-item__icon" src="img/yacht.svg" alt="" width="36" height="36">
+            </div>
+            <h3 class="service-item__title">Yacht rentals for events</h3>
+            <p class="service-item__text">Host your next celebration in style. From weddings to corporate gatherings, our luxury yachts provide the ultimate setting for memorable events.</p>
+          </div>
+
+          <div class="service-item">
+            <div class="service-item__circle">
+              <img class="service-item__icon" src="img/compass.svg" alt="" width="36" height="36">
+            </div>
+            <h3 class="service-item__title">Excursions</h3>
+            <p class="service-item__text">Discover hidden coves and secret beaches. Our guided excursions take you to the most breathtaking spots, tailored to your interests and pace.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAILING SCHOOL -->
+    <section class="school" id="school">
+      <div class="container">
+        <div class="school__header">
+          <span class="school__tag">LEARN TO SAIL</span>
+          <h2 class="school__title">Sailing School</h2>
+        </div>
+
+        <div class="school__layout">
+          <div class="school__info">
+            <div class="school-card">
+              <div class="school-card__top">
+                <h4 class="school-card__label">TRAINING PROGRAMS</h4>
+                <span class="school-card__badge">ISSA SAILING PATH</span>
+              </div>
+              <h3 class="school-card__heading">Keelboat Crew &amp; Skipper (Finngulf 36)</h3>
+              <div class="school-card__columns">
+                <div class="school-card__col">
+                  <h5 class="school-card__title">ILCA Dinghy Solo Handling</h5>
+                  <p class="school-card__text">Wind theory, tacking, gybing, sail trim, and solo handling.</p>
+                </div>
+                <div class="school-card__col">
+                  <h5 class="school-card__title">Keelboat Crew &amp; Skipper (Finngulf 36)</h5>
+                  <p class="school-card__text">Team dynamics, winch handling, docking, navigation, and certification prep.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="school-card">
+              <h4 class="school-card__label">KEY HIGHLIGHTS</h4>
+              <div class="school-card__columns school-card__columns--three">
+                <div class="school-card__col">
+                  <h5 class="school-card__title">80% Practice / 20% Theory</h5>
+                  <p class="school-card__text">Maximum hands-on training directly on open sea water.</p>
+                </div>
+                <div class="school-card__col">
+                  <h5 class="school-card__title">Safety First Approach</h5>
+                  <p class="school-card__text">Certified instructors with continuous motorboat (RIB) escort.</p>
+                </div>
+                <div class="school-card__col">
+                  <h5 class="school-card__title">Official Certification</h5>
+                  <p class="school-card__text">Practical qualification exams recognized internationally.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="school-card">
+              <h4 class="school-card__label">FORMATS &amp; RATES</h4>
+              <div class="school-card__columns school-card__columns--three">
+                <div class="school-card__col">
+                  <h5 class="school-card__title">Discovery Lesson (2 Hours)</h5>
+                  <p class="school-card__text">Intro session to take the helm and feel the physical wind.</p>
+                </div>
+                <div class="school-card__col">
+                  <h5 class="school-card__title">Full Practical Course (5 Sessions)</h5>
+                  <p class="school-card__text">Complete core fundamentals for independent, safe sailing.</p>
+                </div>
+                <div class="school-card__col">
+                  <h5 class="school-card__title">Private Coaching (Custom)</h5>
+                  <p class="school-card__text">1-on-1 personalized sessions to refine active racing techniques.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ТАБЛИЦЯ ТАРИФІВ -->
+            <div class="table-wrap">
+              <table class="price-table">
+                <caption>Charter &amp; Sailing School rates valid for the current season</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Service / Vessel</th>
+                    <th scope="col">Duration</th>
+                    <th scope="col">Capacity</th>
+                    <th scope="col">Price</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Discovery Lesson</th>
+                    <td>2 hours</td>
+                    <td>1–2 persons</td>
+                    <td>2 500 ₴</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Laser ILCA Rental</th>
+                    <td>3 hours</td>
+                    <td>1 person</td>
+                    <td>1 800 ₴</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Finngulf 36 Charter</th>
+                    <td>4 hours</td>
+                    <td>Up to 6 persons</td>
+                    <td>8 500 ₴</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Bavaria Sunset Cruise</th>
+                    <td>3 hours</td>
+                    <td>Up to 10 persons</td>
+                    <td>9 200 ₴</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Full Practical Course</th>
+                    <td>5 sessions</td>
+                    <td>Group up to 4</td>
+                    <td>14 000 ₴</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="school__cta">
+              <a class="btn btn--primary school__btn" href="#contacts">Book Your Session</a>
+            </div>
+          </div>
+
+          <div class="school__media">
+            <img class="school__img" src="img/sailingphoto.png" alt="Fleet of sailing yachts training on the water in Bakota Bay">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК ІЗ ТРЬОХ ЦІНОВИХ ПАКЕТІВ -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="pricing__header">
+          <span class="pricing__tag">SAILING PACKAGES</span>
+          <h2 class="pricing__title">Pricing &amp; Packages</h2>
+        </div>
+
+        <div class="pricing__grid">
+          <article class="plan">
+            <h3 class="plan__name">Discovery Lesson</h3>
+            <p class="plan__price">2 500 <span>₴</span></p>
+            <ul class="plan__list">
+              <li>2 hours on the water in Bakota Bay</li>
+              <li>Hands-on helm &amp; sail trim basics</li>
+              <li>Safety gear &amp; instructor guidance</li>
+            </ul>
+            <a class="btn btn--ghost plan__btn" href="#contacts">Book Discovery Lesson</a>
+          </article>
+
+          <article class="plan plan--featured">
+            <span class="plan__badge">Most Popular</span>
+            <h3 class="plan__name">Full Practical Course</h3>
+            <p class="plan__price">14 000 <span>₴</span></p>
+            <ul class="plan__list">
+              <li>5 practical sailing sessions</li>
+              <li>ILCA dinghy &amp; Finngulf 36 training</li>
+              <li>Tacking, gybing, docking &amp; navigation</li>
+              <li>ISSA certification exam preparation</li>
+            </ul>
+            <a class="btn btn--accent plan__btn" href="#contacts">Enroll in Full Course</a>
+          </article>
+
+          <article class="plan">
+            <h3 class="plan__name">Finngulf 36 Charter</h3>
+            <p class="plan__price">8 500 <span>₴</span></p>
+            <ul class="plan__list">
+              <li>4-hour private yacht charter</li>
+              <li>Up to 6 guests with professional skipper</li>
+              <li>Scenic route through Dnister Canyon</li>
+            </ul>
+            <a class="btn btn--ghost plan__btn" href="#contacts">Charter Finngulf 36</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦІЯ З ФОНОВИМ ВІДЕО ПЕРЕД КОНТАКТАМИ -->
+    <section class="hero-video">
+      <video class="hero-video__media"
+             src="video/atmosphere.mp4"
+             poster="img/video-poster.jpg"
+             autoplay
+             muted
+             loop
+             playsinline
+             aria-hidden="true"></video>
+
+      <div class="container hero-video__inner">
+        <h2 class="hero-video__title">The Spirit of Freedom &amp; Wind in Bakota Bay</h2>
+        <p class="hero-video__text">Take a glance at a regular day at our professional sailing school.</p>
+      </div>
+    </section>
+
+    <!-- Contacts And Location -->
+    <section class="contacts" id="contacts">
+      <div class="container">
+        <h2 class="contacts__title">Contacts And Location</h2>
+
+        <div class="contacts__layout">
+          <div class="contacts__map">
+            <img class="contacts__map-img" src="img/mapsail.png" alt="Map of Bakota Bay sailing marina at 48.607510 N, 26.944889 E">
+          </div>
+
+          <!-- ФОРМА БРОНЮВАННЯ З ПІДКЛЮЧЕНИМ FORMSPREE -->
+          <form class="booking-form" action="https://formspree.io/f/mppddezd" method="post">
+            <h3 class="booking-form__heading">Book Your Session</h3>
+            <p class="booking-form__subtext">Leave your details and we will call you back within 15 minutes.</p>
+
+            <input type="hidden" name="_subject" value="New booking from Windchasers website">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px" aria-hidden="true">
+
+            <fieldset class="booking-form__group">
+              <legend class="booking-form__legend">Your Contacts</legend>
+
+              <label class="booking-form__label" for="client-name">Name</label>
+              <input class="booking-form__field" type="text" id="client-name" name="name" placeholder="Oleksandr" required>
+
+              <label class="booking-form__label" for="client-phone">Phone</label>
+              <input class="booking-form__field" type="tel" id="client-phone" name="phone"
+                     placeholder="+380971234567"
+                     pattern="\+?[0-9]{10,13}"
+                     title="Enter a valid phone number in format +380971234567"
+                     required>
+            </fieldset>
+
+            <fieldset class="booking-form__group">
+              <legend class="booking-form__legend">Session Details</legend>
+
+              <label class="booking-form__label" for="yacht-select">Yacht or Training Program</label>
+              <select class="booking-form__field" id="yacht-select" name="service" required>
+                <option value="">Choose an option...</option>
+                <option value="finngulf-36">Finngulf 36 Charter</option>
+                <option value="bavaria">Bavaria Charter</option>
+                <option value="dragonfly">Dragonfly Charter</option>
+                <option value="laser-ilca">Laser ILCA Dinghy</option>
+                <option value="discovery-lesson">Discovery Lesson (2 Hours)</option>
+                <option value="full-course">Full Practical Course (5 Sessions)</option>
+              </select>
+
+              <label class="booking-form__label" for="booking-date">Preferred Date</label>
+              <input class="booking-form__field" type="date" id="booking-date" name="date" required>
+            </fieldset>
+
+            <fieldset class="booking-form__group">
+              <legend class="booking-form__legend">Preferred Contact Method</legend>
+
+              <div class="booking-form__radio-row">
+                <input class="booking-form__radio" type="radio" id="contact-call" name="contact_method" value="call" checked>
+                <label class="booking-form__radio-label" for="contact-call">Phone Call</label>
+
+                <input class="booking-form__radio" type="radio" id="contact-msg" name="contact_method" value="messenger">
+                <label class="booking-form__radio-label" for="contact-msg">Telegram / WhatsApp</label>
+              </div>
+            </fieldset>
+
+            <label class="booking-form__label" for="client-note">Comment (optional)</label>
+            <textarea class="booking-form__field booking-form__textarea" id="client-note" name="note" rows="3" maxlength="500" placeholder="Number of guests or special requests..."></textarea>
+
+            <div class="booking-form__agree-row">
+              <input class="booking-form__checkbox" type="checkbox" id="agree-policy" name="agree" required>
+              <label class="booking-form__checkbox-label" for="agree-policy">
+                I agree to the processing of personal data (<a class="booking-form__link" href="#privacy">details</a>)
+              </label>
+            </div>
+
+            <button class="btn btn--primary booking-form__submit" type="submit">Book Now</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПЕРСОНАЛЬНІ ДАНІ -->
+    <section class="privacy" id="privacy">
+      <div class="container">
+        <p class="privacy__note">
+          <strong>Privacy Notice:</strong> We use your name, phone, date and comment only to contact you about your booking. The form is processed by Formspree. We do not sell or share your data; to have it deleted, call or message us.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__content">
+        <!-- Logo Left -->
+        <div class="footer__logo">WINDCHASERS</div>
+
+        <!-- Right Columns Wrapper -->
+        <div class="footer__columns">
+          <!-- Contacts Column -->
+          <div class="footer__col footer__col--contacts">
+            <h3 class="footer__heading">CONTACT US</h3>
+            <div class="footer__contacts-list">
+              <div class="footer__contact-item">
+                <img class="footer__icon" src="img/phone.svg" alt="" width="18" height="18">
+                <span class="footer__contact-text">+380 709 909 9907</span>
+              </div>
+              <div class="footer__contact-item">
+                <img class="footer__icon" src="img/map.svg" alt="" width="18" height="18">
+                <span class="footer__contact-text">
+                  BAKOTA, KHMELNYTSKYI REGION.<br>
+                  48.607510° N, 26.944889° E
+                </span>
+              </div>
+              <div class="footer__contact-item">
+                <svg class="footer__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+                </svg>
+                <span class="footer__contact-text">
+                  OPEN DAILY, 09:00–20:00<br>
+                  SEASON: MAY–OCTOBER
+                </span>
+              </div>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="footer__socials">
+              <a href="#" class="footer__social-link" aria-label="Instagram">
+                <img class="footer__social-icon" src="img/insta.svg" alt="" width="20" height="20">
+              </a>
+              <a href="#" class="footer__social-link" aria-label="Telegram">
+                <img class="footer__social-icon" src="img/teleg.svg" alt="" width="20" height="20">
+              </a>
+            </div>
+          </div>
+
+          <!-- Navigation Column -->
+          <div class="footer__col footer__col--nav">
+            <ul class="footer__menu">
+              <li><a href="#home" class="footer__link">HOME</a></li>
+              <li><a href="#charter" class="footer__link">YACHT CHARTERS</a></li>
+              <li><a href="#services" class="footer__link">SERVICES</a></li>
+              <li><a href="#school" class="footer__link">YACHT SCHOOL</a></li>
+              <li><a href="#pricing" class="footer__link">PRICING</a></li>
+              <li><a href="#contacts" class="footer__link">CONTACTS AND LOCATION</a></li>
+              <li><a href="#privacy" class="footer__link">PRIVACY</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p class="footer__copyright">&copy; 2026 WINDCHASERS. ALL RIGHTS RESERVED.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
