@@ -507,7 +507,8 @@ p {
   transition: transform 0.2s ease;
 }
 
-.yacht-card:hover {
+.yacht-card:hover,
+.yacht-card:active {
   transform: translateY(-4px);
 }
 
@@ -522,7 +523,8 @@ p {
   transition: box-shadow 0.25s ease;
 }
 
-.yacht-card:hover .yacht-card__media-wrap {
+.yacht-card:hover .yacht-card__media-wrap,
+.yacht-card:active .yacht-card__media-wrap {
   box-shadow: var(--shadow-md);
 }
 
@@ -533,7 +535,8 @@ p {
   transition: transform 0.3s ease;
 }
 
-.yacht-card:hover .yacht-card__media {
+.yacht-card:hover .yacht-card__media,
+.yacht-card:active .yacht-card__media {
   transform: scale(1.05);
 }
 
@@ -552,8 +555,17 @@ p {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   SERVICES
+   SERVICES (АНІМАЦІЯ 4: ПОХИТУВАННЯ ІКОНКИ)
    ═══════════════════════════════════════════════════════════ */
+
+@keyframes gentle-rock {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
 
 .services {
   padding: clamp(48px, 8vw, var(--space-3xl)) 0;
@@ -599,7 +611,8 @@ p {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.service-item:hover .service-item__circle {
+.service-item:hover .service-item__circle,
+.service-item:active .service-item__circle {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
 }
@@ -608,6 +621,11 @@ p {
   width: clamp(32px, 3.5vw, 42px);
   height: clamp(32px, 3.5vw, 42px);
   object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.service-item:hover .service-item__icon {
+  transform: rotate(-8deg) scale(1.08);
 }
 
 .service-item__title {
@@ -698,7 +716,8 @@ p {
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.school-card:hover {
+.school-card:hover,
+.school-card:active {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
   border-color: var(--accent);
@@ -794,6 +813,15 @@ p {
    PRICING PACKAGES (БЛОК ІЗ ТРЬОХ ЦІНОВИХ ПАКЕТІВ)
    ═══════════════════════════════════════════════════════════ */
 
+@keyframes badge-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(7, 21, 32, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(7, 21, 32, 0);
+  }
+}
+
 .pricing {
   padding: clamp(56px, 8vw, var(--space-3xl)) 0;
   background-color: var(--bg-sand);
@@ -821,6 +849,7 @@ p {
 
 .pricing__grid {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   gap: var(--space-lg);
   align-items: stretch;
@@ -840,7 +869,8 @@ p {
               transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.plan:hover {
+.plan:hover,
+.plan:active {
   background-color: var(--bg-surface);
   border-color: var(--accent);
   transform: translateY(-4px);
@@ -908,7 +938,8 @@ p {
   box-shadow: var(--shadow-md);
 }
 
-.plan--featured:hover {
+.plan--featured:hover,
+.plan--featured:active {
   background-color: #f7f5f0;
   transform: translateY(-6px) scale(1.02);
 }
@@ -926,6 +957,7 @@ p {
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
+  animation: badge-pulse 2.5s ease-in-out infinite;
 }
 
 @media (max-width: 900px) {
@@ -1500,7 +1532,7 @@ p {
   }
 }
 
-/* ── Navigation Switch to Drawer Menu (<= 992px) ── */
+/* ── Navigation Switch to Drawer Menu & Mobile Auto Animations (<= 992px) ── */
 @media (max-width: 992px) {
   .header {
     position: fixed;
@@ -1511,6 +1543,11 @@ p {
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Автоматичне похитування іконок послуг на телефоні без кліку */
+  .service-item__icon {
+    animation: gentle-rock 3s ease-in-out infinite;
   }
 
   .header__hamburger {
@@ -1799,12 +1836,23 @@ p {
     scroll-behavior: auto !important;
   }
 
-  .plan, .plan--featured, .school-card, .yacht-card, .yacht-card__media, .service-item__circle, .btn {
+  .plan, .plan--featured, .school-card, .yacht-card, .yacht-card__media, .service-item__circle, .service-item__icon, .btn {
     transition: none;
   }
 
-  .plan:hover, .plan--featured:hover, .school-card:hover, .yacht-card:hover, .yacht-card:hover .yacht-card__media, .service-item:hover .service-item__circle, .btn:hover {
+  .plan:hover, .plan:active,
+  .plan--featured:hover, .plan--featured:active,
+  .school-card:hover, .school-card:active,
+  .yacht-card:hover, .yacht-card:active,
+  .yacht-card:hover .yacht-card__media, .yacht-card:active .yacht-card__media,
+  .service-item:hover .service-item__circle, .service-item:active .service-item__circle,
+  .btn:hover {
     transform: none;
+  }
+
+  .service-item__icon,
+  .plan__badge {
+    animation: none;
   }
 
   .hero-video__media {

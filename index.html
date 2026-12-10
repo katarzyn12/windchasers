@@ -7,14 +7,14 @@
   <meta name="description" content="Yacht charters, ILCA & Finngulf 36 sailing school, and sunset cruises in Bakota Bay surrounded by Dnister Canyon. Book your session online.">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body ontouchstart="">
 
   <header class="header">
     <div class="container header__container">
       <a class="logo" href="#">WINDCHASERS</a>
 
       <!-- Mobile Hamburger Button -->
-      <button class="header__hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
+      <button class="header__hamburger" id="hamburger-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
@@ -24,7 +24,7 @@
       <nav class="nav" id="main-nav" aria-label="Main Navigation">
         <div class="drawer__header">
           <span class="drawer__logo">WINDCHASERS</span>
-          <button class="drawer__close" id="drawer-close-btn" aria-label="Close navigation menu">
+          <button class="drawer__close" id="drawer-close-btn" type="button" aria-label="Close navigation menu">
             <span class="drawer__close-icon" aria-hidden="true">&times;</span>
           </button>
         </div>
@@ -493,6 +493,42 @@
       </div>
     </div>
   </footer>
+
+  <!-- Mobile Drawer Navigation Script -->
+  <script>
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const mainNav = document.getElementById('main-nav');
+    const drawerCloseBtn = document.getElementById('drawer-close-btn');
+    const drawerOverlay = document.getElementById('drawer-overlay');
+    const drawerLinks = document.querySelectorAll('.nav__link, .drawer__cta-btn');
+
+    function setMenuState(isOpen) {
+      mainNav.classList.toggle('is-open', isOpen);
+      drawerOverlay.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('menu-open', isOpen);
+      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+      drawerOverlay.setAttribute('aria-hidden', String(!isOpen));
+    }
+
+    hamburgerBtn.addEventListener('click', () => {
+      const isCurrentlyOpen = mainNav.classList.contains('is-open');
+      setMenuState(!isCurrentlyOpen);
+    });
+
+    drawerCloseBtn.addEventListener('click', () => setMenuState(false));
+    drawerOverlay.addEventListener('click', () => setMenuState(false));
+
+    drawerLinks.forEach((link) => {
+      link.addEventListener('click', () => setMenuState(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mainNav.classList.contains('is-open')) {
+        setMenuState(false);
+        hamburgerBtn.focus();
+      }
+    });
+  </script>
 
 </body>
 </html>
