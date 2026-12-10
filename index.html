@@ -1,3 +1,6 @@
+
+Index
+ · HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,21 +8,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Windchasers — Catch The Wind In Bakota Bay</title>
   <meta name="description" content="Yacht charters, ILCA & Finngulf 36 sailing school, and sunset cruises in Bakota Bay surrounded by Dnister Canyon. Book your session online.">
+  <!-- Головне фото завантажується першим, ще до CSS -->
+  <link rel="preload" as="image" href="img/windchasers-bakota-bay-bg.webp" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body ontouchstart="">
-
+ 
   <header class="header">
     <div class="container header__container">
       <a class="logo" href="#">WINDCHASERS</a>
-
+ 
       <!-- Mobile Hamburger Button -->
       <button class="header__hamburger" id="hamburger-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-nav">
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
         <span class="hamburger-line"></span>
       </button>
-
+ 
       <!-- Main / Drawer Navigation -->
       <nav class="nav" id="main-nav" aria-label="Main Navigation">
         <div class="drawer__header">
@@ -28,7 +33,7 @@
             <span class="drawer__close-icon" aria-hidden="true">&times;</span>
           </button>
         </div>
-
+ 
         <ul class="nav__menu">
           <li class="nav__item"><a class="nav__link" href="#home">Home</a></li>
           <li class="nav__item"><a class="nav__link" href="#charter">Yacht Charter</a></li>
@@ -37,17 +42,17 @@
           <li class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></li>
           <li class="nav__item"><a class="nav__link" href="#contacts">Contact &amp; Location</a></li>
         </ul>
-
+ 
         <div class="drawer__cta">
           <a class="btn btn--primary drawer__cta-btn" href="#contacts">Book Your Session</a>
         </div>
       </nav>
-
+ 
       <!-- Backdrop overlay for mobile drawer -->
       <div class="drawer__overlay" id="drawer-overlay" aria-hidden="true"></div>
     </div>
   </header>
-
+ 
   <main>
     <!-- ГОЛОВНИЙ ЕКРАН ЗІ СВІТЛІШИМ ФОНОВИМ ЗОБРАЖЕННЯМ -->
     <section class="hero" id="home" style="background-image: linear-gradient(180deg, rgba(7, 21, 32, 0.15) 0%, rgba(7, 21, 32, 0.35) 100%), url('img/windchasers-bakota-bay-bg.webp'); background-size: cover; background-position: center;">
@@ -56,17 +61,17 @@
         <p class="hero__subtitle">yacht charters, professional sailing academy, and unforgettable cruises surrounded by the majestic dnister canyon.</p>
       </div>
     </section>
-
+ 
     <!-- ПАРТНЕРИ -->
     <section class="partners">
       <div class="container partners__container">
         <p class="section-label">ASSOCIATED WITH</p>
         <div class="partners__logos">
-          <img class="partners__img" src="img/assotiatedcomp.png" alt="International Sailing Schools Association, Sailing Federation of Ukraine, World Sailing">
+          <img class="partners__img" src="img/assotiatedcomp.png" alt="International Sailing Schools Association, Sailing Federation of Ukraine, World Sailing" decoding="async">
         </div>
       </div>
     </section>
-
+ 
     <!-- YACHT CHARTER -->
     <section class="charter" id="charter">
       <div class="container">
@@ -74,35 +79,35 @@
           <span class="charter__tag">SAIL WITH US</span>
           <h2 class="charter__title">Yacht Charter</h2>
         </div>
-
+ 
         <div class="charter__cards">
           <article class="yacht-card">
             <div class="yacht-card__media-wrap">
-              <img class="yacht-card__media" src="img/yacht1.png" alt="Finngulf 36 racing cruiser yacht under full sail">
+              <img class="yacht-card__media" src="img/yacht1.png" alt="Finngulf 36 racing cruiser yacht under full sail" loading="lazy" decoding="async">
             </div>
             <h3 class="yacht-card__name">Finngulf 36</h3>
             <p class="yacht-card__desc">Best For High Performance And Racing Drive. A Legendary Nordic Performance Cruiser With Handcrafted Teak Interiors, Built For Fast Sailing And Responsive Handling In Strong Winds.</p>
           </article>
-
+ 
           <article class="yacht-card">
             <div class="yacht-card__media-wrap">
-              <img class="yacht-card__media" src="img/yacht2.png" alt="Bavaria cruising yacht sailing at sunset">
+              <img class="yacht-card__media" src="img/yacht2.png" alt="Bavaria cruising yacht sailing at sunset" loading="lazy" decoding="async">
             </div>
             <h3 class="yacht-card__name">Bavaria</h3>
             <p class="yacht-card__desc">Best For Large Groups And Classic Comfort. A Spacious, Family-Friendly Cruising Yacht With A Shaded Cockpit And Cozy Cabins, Ideal For Relaxed Celebrations And Scenic Tours.</p>
           </article>
-
+ 
           <article class="yacht-card">
             <div class="yacht-card__media-wrap">
-              <img class="yacht-card__media" src="img/yacht3.png" alt="Dragonfly fast trimaran sailing on clear blue water">
+              <img class="yacht-card__media" src="img/yacht3.png" alt="Dragonfly fast trimaran sailing on clear blue water" loading="lazy" decoding="async">
             </div>
             <h3 class="yacht-card__name">Dragonfly</h3>
             <p class="yacht-card__desc">The Fastest And Most Stable Vessel On The Water. Delivers Thrilling Multi-Hull Speed With Zero Heel, Featuring Open Mesh Trampolines For Relaxing Directly Above The Waves.</p>
           </article>
-
+ 
           <article class="yacht-card">
             <div class="yacht-card__media-wrap">
-              <img class="yacht-card__media" src="img/yacht4.png" alt="Laser ILCA Olympic-class solo sailing dinghy">
+              <img class="yacht-card__media" src="img/yacht4.png" alt="Laser ILCA Olympic-class solo sailing dinghy" loading="lazy" decoding="async">
             </div>
             <h3 class="yacht-card__name">Lazer Ilca</h3>
             <p class="yacht-card__desc">Best For Solo Sailing And Technique Training. An Iconic Olympic-Class Dinghy Designed For Mastering The Wind, Body Balance, And The Pure Fundamentals Of Sailing.</p>
@@ -110,40 +115,40 @@
         </div>
       </div>
     </section>
-
+ 
     <!-- SERVICES -->
     <section class="services" id="services">
       <div class="container services__container">
         <h2 class="services__title">Services</h2>
-
+ 
         <div class="services__cards">
           <div class="service-item">
             <div class="service-item__circle">
-              <img class="service-item__icon" src="img/sun.svg" alt="" width="36" height="36">
+              <img class="service-item__icon" src="img/sun.svg" alt="" width="36" height="36" loading="lazy" decoding="async">
             </div>
             <h3 class="service-item__title">Sunset cruises</h3>
             <p class="service-item__text">Experience the breathtaking beauty of the horizon as the day comes to a close. Our sunset cruises offer a tranquil and romantic atmosphere, perfect for any occasion.</p>
           </div>
-
+ 
           <div class="service-item">
             <div class="service-item__circle">
-              <img class="service-item__icon" src="img/camera.svg" alt="" width="36" height="36">
+              <img class="service-item__icon" src="img/camera.svg" alt="" width="36" height="36" loading="lazy" decoding="async">
             </div>
             <h3 class="service-item__title">On-water photoshoots</h3>
             <p class="service-item__text">Capture unforgettable moments against the ocean backdrop. Our curated photoshoots combine expert photography with the perfect sea and sky.</p>
           </div>
-
+ 
           <div class="service-item">
             <div class="service-item__circle">
-              <img class="service-item__icon" src="img/yacht.svg" alt="" width="36" height="36">
+              <img class="service-item__icon" src="img/yacht.svg" alt="" width="36" height="36" loading="lazy" decoding="async">
             </div>
             <h3 class="service-item__title">Yacht rentals for events</h3>
             <p class="service-item__text">Host your next celebration in style. From weddings to corporate gatherings, our luxury yachts provide the ultimate setting for memorable events.</p>
           </div>
-
+ 
           <div class="service-item">
             <div class="service-item__circle">
-              <img class="service-item__icon" src="img/compass.svg" alt="" width="36" height="36">
+              <img class="service-item__icon" src="img/compass.svg" alt="" width="36" height="36" loading="lazy" decoding="async">
             </div>
             <h3 class="service-item__title">Excursions</h3>
             <p class="service-item__text">Discover hidden coves and secret beaches. Our guided excursions take you to the most breathtaking spots, tailored to your interests and pace.</p>
@@ -151,7 +156,7 @@
         </div>
       </div>
     </section>
-
+ 
     <!-- SAILING SCHOOL -->
     <section class="school" id="school">
       <div class="container">
@@ -159,7 +164,7 @@
           <span class="school__tag">LEARN TO SAIL</span>
           <h2 class="school__title">Sailing School</h2>
         </div>
-
+ 
         <div class="school__layout">
           <div class="school__info">
             <div class="school-card">
@@ -179,7 +184,7 @@
                 </div>
               </div>
             </div>
-
+ 
             <div class="school-card">
               <h4 class="school-card__label">KEY HIGHLIGHTS</h4>
               <div class="school-card__columns school-card__columns--three">
@@ -197,7 +202,7 @@
                 </div>
               </div>
             </div>
-
+ 
             <div class="school-card">
               <h4 class="school-card__label">FORMATS &amp; RATES</h4>
               <div class="school-card__columns school-card__columns--three">
@@ -215,7 +220,7 @@
                 </div>
               </div>
             </div>
-
+ 
             <!-- ТАБЛИЦЯ ТАРИФІВ -->
             <div class="table-wrap">
               <table class="price-table">
@@ -262,19 +267,19 @@
                 </tbody>
               </table>
             </div>
-
+ 
             <div class="school__cta">
               <a class="btn btn--primary school__btn" href="#contacts">Book Your Session</a>
             </div>
           </div>
-
+ 
           <div class="school__media">
-            <img class="school__img" src="img/sailingphoto.png" alt="Fleet of sailing yachts training on the water in Bakota Bay">
+            <img class="school__img" src="img/sailingphoto.png" alt="Fleet of sailing yachts training on the water in Bakota Bay" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
     </section>
-
+ 
     <!-- БЛОК ІЗ ТРЬОХ ЦІНОВИХ ПАКЕТІВ -->
     <section class="pricing" id="pricing">
       <div class="container">
@@ -282,7 +287,7 @@
           <span class="pricing__tag">SAILING PACKAGES</span>
           <h2 class="pricing__title">Pricing &amp; Packages</h2>
         </div>
-
+ 
         <div class="pricing__grid">
           <article class="plan">
             <h3 class="plan__name">Discovery Lesson</h3>
@@ -294,7 +299,7 @@
             </ul>
             <a class="btn btn--ghost plan__btn" href="#contacts">Book Discovery Lesson</a>
           </article>
-
+ 
           <article class="plan plan--featured">
             <span class="plan__badge">Most Popular</span>
             <h3 class="plan__name">Full Practical Course</h3>
@@ -307,7 +312,7 @@
             </ul>
             <a class="btn btn--accent plan__btn" href="#contacts">Enroll in Full Course</a>
           </article>
-
+ 
           <article class="plan">
             <h3 class="plan__name">Finngulf 36 Charter</h3>
             <p class="plan__price">8 500 <span>₴</span></p>
@@ -321,48 +326,49 @@
         </div>
       </div>
     </section>
-
+ 
     <!-- СЕКЦІЯ З ФОНОВИМ ВІДЕО ПЕРЕД КОНТАКТАМИ -->
+    <!-- Відео підвантажується лише тоді, коли користувач до нього доскролить -->
     <section class="hero-video">
       <video class="hero-video__media"
-             src="video/atmosphere.mp4"
+             data-src="video/atmosphere.mp4"
              poster="img/video-poster.jpg"
-             autoplay
+             preload="none"
              muted
              loop
              playsinline
              aria-hidden="true"></video>
-
+ 
       <div class="container hero-video__inner">
         <h2 class="hero-video__title">The Spirit of Freedom &amp; Wind in Bakota Bay</h2>
         <p class="hero-video__text">Take a glance at a regular day at our professional sailing school.</p>
       </div>
     </section>
-
+ 
     <!-- Contacts And Location -->
     <section class="contacts" id="contacts">
       <div class="container">
         <h2 class="contacts__title">Contacts And Location</h2>
-
+ 
         <div class="contacts__layout">
           <div class="contacts__map">
-            <img class="contacts__map-img" src="img/mapsail.png" alt="Map of Bakota Bay sailing marina at 48.607510 N, 26.944889 E">
+            <img class="contacts__map-img" src="img/mapsail.png" alt="Map of Bakota Bay sailing marina at 48.607510 N, 26.944889 E" loading="lazy" decoding="async">
           </div>
-
+ 
           <!-- ФОРМА БРОНЮВАННЯ З ПІДКЛЮЧЕНИМ FORMSPREE -->
           <form class="booking-form" action="https://formspree.io/f/mppddezd" method="post">
             <h3 class="booking-form__heading">Book Your Session</h3>
             <p class="booking-form__subtext">Leave your details and we will call you back within 15 minutes.</p>
-
+ 
             <input type="hidden" name="_subject" value="New booking from Windchasers website">
             <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px" aria-hidden="true">
-
+ 
             <fieldset class="booking-form__group">
               <legend class="booking-form__legend">Your Contacts</legend>
-
+ 
               <label class="booking-form__label" for="client-name">Name</label>
               <input class="booking-form__field" type="text" id="client-name" name="name" placeholder="Oleksandr" required>
-
+ 
               <label class="booking-form__label" for="client-phone">Phone</label>
               <input class="booking-form__field" type="tel" id="client-phone" name="phone"
                      placeholder="+380971234567"
@@ -370,10 +376,10 @@
                      title="Enter a valid phone number in format +380971234567"
                      required>
             </fieldset>
-
+ 
             <fieldset class="booking-form__group">
               <legend class="booking-form__legend">Session Details</legend>
-
+ 
               <label class="booking-form__label" for="yacht-select">Yacht or Training Program</label>
               <select class="booking-form__field" id="yacht-select" name="service" required>
                 <option value="">Choose an option...</option>
@@ -384,39 +390,39 @@
                 <option value="discovery-lesson">Discovery Lesson (2 Hours)</option>
                 <option value="full-course">Full Practical Course (5 Sessions)</option>
               </select>
-
+ 
               <label class="booking-form__label" for="booking-date">Preferred Date</label>
               <input class="booking-form__field" type="date" id="booking-date" name="date" required>
             </fieldset>
-
+ 
             <fieldset class="booking-form__group">
               <legend class="booking-form__legend">Preferred Contact Method</legend>
-
+ 
               <div class="booking-form__radio-row">
                 <input class="booking-form__radio" type="radio" id="contact-call" name="contact_method" value="call" checked>
                 <label class="booking-form__radio-label" for="contact-call">Phone Call</label>
-
+ 
                 <input class="booking-form__radio" type="radio" id="contact-msg" name="contact_method" value="messenger">
                 <label class="booking-form__radio-label" for="contact-msg">Telegram / WhatsApp</label>
               </div>
             </fieldset>
-
+ 
             <label class="booking-form__label" for="client-note">Comment (optional)</label>
             <textarea class="booking-form__field booking-form__textarea" id="client-note" name="note" rows="3" maxlength="500" placeholder="Number of guests or special requests..."></textarea>
-
+ 
             <div class="booking-form__agree-row">
               <input class="booking-form__checkbox" type="checkbox" id="agree-policy" name="agree" required>
               <label class="booking-form__checkbox-label" for="agree-policy">
                 I agree to the processing of personal data (<a class="booking-form__link" href="#privacy">details</a>)
               </label>
             </div>
-
+ 
             <button class="btn btn--primary booking-form__submit" type="submit">Book Now</button>
           </form>
         </div>
       </div>
     </section>
-
+ 
     <!-- ПЕРСОНАЛЬНІ ДАНІ -->
     <section class="privacy" id="privacy">
       <div class="container">
@@ -426,14 +432,14 @@
       </div>
     </section>
   </main>
-
+ 
   <!-- Footer -->
   <footer class="footer">
     <div class="footer__container">
       <div class="footer__content">
         <!-- Logo Left -->
         <div class="footer__logo">WINDCHASERS</div>
-
+ 
         <!-- Right Columns Wrapper -->
         <div class="footer__columns">
           <!-- Contacts Column -->
@@ -441,11 +447,11 @@
             <h3 class="footer__heading">CONTACT US</h3>
             <div class="footer__contacts-list">
               <div class="footer__contact-item">
-                <img class="footer__icon" src="img/phone.svg" alt="" width="18" height="18">
+                <img class="footer__icon" src="img/phone.svg" alt="" width="18" height="18" loading="lazy" decoding="async">
                 <span class="footer__contact-text">+380 709 909 9907</span>
               </div>
               <div class="footer__contact-item">
-                <img class="footer__icon" src="img/map.svg" alt="" width="18" height="18">
+                <img class="footer__icon" src="img/map.svg" alt="" width="18" height="18" loading="lazy" decoding="async">
                 <span class="footer__contact-text">
                   BAKOTA, KHMELNYTSKYI REGION.<br>
                   48.607510° N, 26.944889° E
@@ -461,18 +467,18 @@
                 </span>
               </div>
             </div>
-
+ 
             <!-- Social Icons -->
             <div class="footer__socials">
               <a href="#" class="footer__social-link" aria-label="Instagram">
-                <img class="footer__social-icon" src="img/insta.svg" alt="" width="20" height="20">
+                <img class="footer__social-icon" src="img/insta.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
               </a>
               <a href="#" class="footer__social-link" aria-label="Telegram">
-                <img class="footer__social-icon" src="img/teleg.svg" alt="" width="20" height="20">
+                <img class="footer__social-icon" src="img/teleg.svg" alt="" width="20" height="20" loading="lazy" decoding="async">
               </a>
             </div>
           </div>
-
+ 
           <!-- Navigation Column -->
           <div class="footer__col footer__col--nav">
             <ul class="footer__menu">
@@ -487,13 +493,13 @@
           </div>
         </div>
       </div>
-
+ 
       <div class="footer__bottom">
         <p class="footer__copyright">&copy; 2026 WINDCHASERS. ALL RIGHTS RESERVED.</p>
       </div>
     </div>
   </footer>
-
+ 
   <!-- Mobile Drawer Navigation Script -->
   <script>
     const hamburgerBtn = document.getElementById('hamburger-btn');
@@ -501,7 +507,7 @@
     const drawerCloseBtn = document.getElementById('drawer-close-btn');
     const drawerOverlay = document.getElementById('drawer-overlay');
     const drawerLinks = document.querySelectorAll('.nav__link, .drawer__cta-btn');
-
+ 
     function setMenuState(isOpen) {
       mainNav.classList.toggle('is-open', isOpen);
       drawerOverlay.classList.toggle('is-open', isOpen);
@@ -509,19 +515,19 @@
       hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
       drawerOverlay.setAttribute('aria-hidden', String(!isOpen));
     }
-
+ 
     hamburgerBtn.addEventListener('click', () => {
       const isCurrentlyOpen = mainNav.classList.contains('is-open');
       setMenuState(!isCurrentlyOpen);
     });
-
+ 
     drawerCloseBtn.addEventListener('click', () => setMenuState(false));
     drawerOverlay.addEventListener('click', () => setMenuState(false));
-
+ 
     drawerLinks.forEach((link) => {
       link.addEventListener('click', () => setMenuState(false));
     });
-
+ 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && mainNav.classList.contains('is-open')) {
         setMenuState(false);
@@ -529,6 +535,36 @@
       }
     });
   </script>
-
+ 
+  <!-- Lazy-load background video: завантажується лише біля екрана -->
+  <script>
+    (function () {
+      const video = document.querySelector('.hero-video__media');
+      if (!video) return;
+ 
+      function loadVideo() {
+        if (video.src) return;
+        video.src = video.dataset.src;
+        video.load();
+        const playPromise = video.play();
+        if (playPromise) playPromise.catch(() => {});
+      }
+ 
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              loadVideo();
+              observer.disconnect();
+            }
+          });
+        }, { rootMargin: '300px 0px' });
+        observer.observe(video);
+      } else {
+        loadVideo();
+      }
+    })();
+  </script>
+ 
 </body>
 </html>

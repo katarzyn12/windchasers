@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Prata&display=swap');
+
 
 /* ═══════════════════════════════════════════════════════════
    GLOBAL RESETS & TOKENS (СИСТЕМА У ЗМІННИХ)
@@ -1861,5 +1861,72 @@ p {
 
   .hero-video {
     background: url("../img/video-poster.jpg") center / cover no-repeat;
+  }
+}
+/* ── Footer: гармонійний вигляд на телефонах (<= 640px) ── */
+@media (max-width: 640px) {
+  .footer__logo {
+    margin-bottom: 32px;
+  }
+
+  .footer__columns {
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .footer__col--contacts {
+    align-items: center;
+    width: 100%;
+  }
+
+  .footer__heading {
+    text-align: center;
+  }
+
+  .footer__contacts-list {
+    width: fit-content;
+    margin: 0 auto 24px;
+    gap: 16px;
+  }
+
+  .footer__contact-item {
+    min-height: auto;
+  }
+
+  .footer__contact-text {
+    font-size: 13px;
+  }
+
+  .footer__socials {
+    justify-content: center;
+  }
+
+  .footer__col--nav {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    padding-top: 28px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .footer__col--nav .footer__menu {
+    align-items: center;
+    gap: 0;
+  }
+
+  .footer__link {
+    font-size: 13px;
+    min-height: 38px;
+    justify-content: center;
+  }
+
+  .footer__bottom {
+    margin-top: 32px;
+  }
+
+  .footer__copyright {
+    font-size: 11px;
+    letter-spacing: 1px;
   }
 }
