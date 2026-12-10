@@ -1525,12 +1525,12 @@ p {
     flex: none;
   }
 
-  .school__img {
+    .school__img {
     width: 100%;
     height: clamp(240px, 36vw, 320px);
     min-height: auto;
+    object-position: center 80%;
   }
-}
 
 /* ── Navigation Switch to Drawer Menu & Mobile Auto Animations (<= 992px) ── */
 @media (max-width: 992px) {
