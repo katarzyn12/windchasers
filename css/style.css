@@ -427,7 +427,7 @@ p {
 .partners {
   width: 100%;
   background-color: var(--bg-sand-light);
-  padding: 10px 0 20px;
+  padding: 10px 0 0;
 }
 
 .partners__container {
@@ -1529,7 +1529,7 @@ p {
     width: 100%;
     height: clamp(240px, 36vw, 320px);
     min-height: auto;
-    object-position: center 80%;
+    object-position: center 65%;
   }
 
 /* ── Navigation Switch to Drawer Menu & Mobile Auto Animations (<= 992px) ── */
